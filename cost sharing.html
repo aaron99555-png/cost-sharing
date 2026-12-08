@@ -3229,7 +3229,7 @@ textarea:focus{
     </div>
     <div class="field">
       <label>帳號後五碼</label>
-      <input id="selfLast5" inputmode="numeric" maxlength="5" placeholder="12345">
+      <input id="selfLast5" inputmode="numeric" maxlength="5" placeholder="請輸入後五碼">
       <div class="last5-warning" id="selfLast5Warning">⚠️ 帳號後五碼需完整輸入 5 碼</div>
     </div>
     <div class="field">
@@ -3407,8 +3407,8 @@ textarea:focus{
   <div id="adminPanelBody">
     <div class="admin-grid">
       <div class="field"><label>專案名稱</label><input id="projectName" maxlength="40"></div>
-      <div class="field"><label>總金額（管理員設定）</label><input id="totalAmount" type="number" min="0" step="1" placeholder="例如 168000"></div>
-      <div class="field"><label>分擔人數（管理員設定）</label><input id="shareCount" type="number" min="1" step="1" placeholder="例如 120"></div>
+      <div class="field"><label>總金額（管理員設定）</label><input id="totalAmount" type="number" min="0" step="1" placeholder="請輸入總金額"></div>
+      <div class="field"><label>分擔人數（管理員設定）</label><input id="shareCount" type="number" min="1" step="1" placeholder="請輸入分擔人數"></div>
       <div class="field"><label>編號</label><input id="newMemberNo" placeholder="例如 001"></div>
       <div class="field"><label>LINE名稱</label><input id="newLineName" placeholder="輸入 LINE 名稱"></div>
       <button class="btn primary" id="addPersonBtn">＋ 新增人員</button>
@@ -3440,7 +3440,7 @@ textarea:focus{
         <div class="field"><label>編號迄</label><input id="groupEnd" inputmode="numeric" placeholder="050"></div>
         <div class="field"><label>銀行代碼</label><input id="groupBankCode" inputmode="numeric" maxlength="4" placeholder="例如 822"></div>
         <div class="field"><label>指定銀行</label><input id="groupBank" placeholder="例如 中國信託"></div>
-        <div class="field"><label>收款人</label><input id="groupRecipient" placeholder="例如 Dolly"></div>
+        <div class="field"><label>收款人</label><input id="groupRecipient" placeholder="請輸入收款人"></div>
         <div class="field"><label>匯款帳號</label><input id="groupAccount" inputmode="numeric" placeholder="請輸入收款帳號"></div>
         <button class="btn primary" id="saveGroupBtn">＋ 新增分組</button>
       </div>
@@ -3451,15 +3451,10 @@ textarea:focus{
       <div class="card-title" style="margin-bottom:10px">
         <div>
           <h2 style="font-size:16px">⚡ 快速貼上人員名單</h2>
-          <div class="muted" style="margin-top:4px">建立「查詢／分組用名冊」，不會新增到下方匯款結果表格。支援「1.Angela」與「104Hsin」格式。</div>
+          <div class="muted" style="margin-top:4px">建立「查詢／分組用名冊」，不會新增到下方匯款結果表格。支援「編號.名稱」與「編號名稱」格式。</div>
         </div>
       </div>
-      <textarea id="quickListInput" placeholder="例如：
-1.Angela
-2.Candy ( 妤庭)
-3.caran
-...
-104Hsin"></textarea>
+      <textarea id="quickListInput" placeholder="每行輸入一筆編號及 LINE 名稱"></textarea>
       <div class="quick-import-actions">
         <button class="btn primary" id="quickImportBtn">＋ 解析並新增名單</button>
         <button class="btn" id="quickPreviewBtn">預覽解析結果</button>
@@ -3510,7 +3505,7 @@ textarea:focus{
 <div class="modal" id="payModal"><div class="modal-card">
   <h3 id="payTitle">修改匯款資料</h3><input id="payId" type="hidden">
   <div class="field"><label>編號</label><input id="editMemberNo" placeholder="例如 001"></div>
-  <div class="field" style="margin-top:10px"><label>帳號後五碼</label><input id="last5" inputmode="numeric" maxlength="5" placeholder="例如 12345">
+  <div class="field" style="margin-top:10px"><label>帳號後五碼</label><input id="last5" inputmode="numeric" maxlength="5" placeholder="請輸入後五碼">
     <div class="last5-warning" id="last5Warning">⚠️ 帳號後五碼需完整輸入 5 碼</div>
   </div>
   <div class="field" style="margin-top:10px"><label>匯款金額</label><input id="payAmount" type="number" min="0"></div>
@@ -3537,7 +3532,7 @@ textarea:focus{
     <div class="card-title" style="margin-bottom:12px">
       <div>
         <h3 style="margin:0">✅ 回報完成</h3>
-        <div class="muted" style="margin-top:4px">請確認以下內容，並複製傳送給 Dolly。</div>
+        <div class="muted" style="margin-top:4px">請確認以下內容，並複製傳送給管理員。</div>
       </div>
       <span class="pill pending">⏳ 待管理員核對</span>
     </div>
@@ -3586,11 +3581,11 @@ textarea:focus{
 <div class="toast" id="toast"></div>
 
 <script>
-const STORAGE_KEY='payment_registry_v3';
-const LEGACY_KEYS=['payment_registry_v2','payment_registry_v1'];
+const STORAGE_KEY='payment_registry_blank_0bd7f76585c6';
+const LEGACY_KEYS=[];
 const ADMIN_PASSWORD='16888';
 const FIREBASE_BASE='https://analyst-277bd-default-rtdb.firebaseio.com';
-const FIREBASE_URL=`${FIREBASE_BASE}/paymentRegistry.json`;
+const FIREBASE_URL=`${FIREBASE_BASE}/paymentRegistry_blank_0bd7f76585c6.json`;
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -3760,11 +3755,11 @@ state.roster ||= [];
 state.modifiedAt ||= 0;
 state=ensureRosterAndPayments(state);
 
-let isAdmin=sessionStorage.getItem('payment_admin')==='1';
+let isAdmin=sessionStorage.getItem('payment_admin_0bd7f76585c6')==='1';
 let activeFilter='all';
 let headerSortKey=null;
 let headerSortDir='asc';
-let adminPanelOpen=(localStorage.getItem('payment_admin_panel_open')||'1')==='1';
+let adminPanelOpen=(localStorage.getItem('payment_admin_panel_open_0bd7f76585c6')||'1')==='1';
 
 // ===== Robust cloud sync =====
 let writeTimer=null;
@@ -3837,13 +3832,13 @@ async function flushPaymentShadowWrites(){
   paymentShadowInFlight=true;
   setCloud('☁️ 同步中');
   try{
-    const res=await fetch(`${FIREBASE_BASE}/paymentRegistry/peopleByMember.json`,{
+    const res=await fetch(`${FIREBASE_BASE}/paymentRegistry_blank_0bd7f76585c6/peopleByMember.json`,{
       method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(patch)
     });
     if(!res.ok)throw new Error('HTTP '+res.status);
     // modifiedAt 只做喚醒其他裝置用；shadow 本身已安全寫入。
     try{
-      await fetch(`${FIREBASE_BASE}/paymentRegistry/modifiedAt.json`,{
+      await fetch(`${FIREBASE_BASE}/paymentRegistry_blank_0bd7f76585c6/modifiedAt.json`,{
         method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({'.sv':'timestamp'})
       });
     }catch{}
@@ -4516,7 +4511,7 @@ function getRows(){
 }
 
 
-const COLUMN_WIDTHS_KEY='payment_registry_column_widths_v1';
+const COLUMN_WIDTHS_KEY='payment_registry_column_widths_0bd7f76585c6';
 const DEFAULT_COLUMN_WIDTHS=[48,82,220,110,112,122,154,190,154,180,88];
 let columnResizeReady=false;
 
@@ -5362,10 +5357,10 @@ $('#backToMainBtn').onclick=()=>switchAppPage('main');
 
 $$('[data-close]').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).classList.remove('show'));
 $('#adminBtn').onclick=()=>{$('#adminPassword').value='';$('#loginModal').classList.add('show');setTimeout(()=>$('#adminPassword').focus(),50)};
-$('#loginSubmit').onclick=()=>{if($('#adminPassword').value===ADMIN_PASSWORD){isAdmin=true;sessionStorage.setItem('payment_admin','1');$('#loginModal').classList.remove('show');render();switchAppPage('admin',true);toast('已進入管理者控制台')}else alert('密碼錯誤')};
-$('#logoutBtn').onclick=()=>{isAdmin=false;sessionStorage.removeItem('payment_admin');currentAppPage='main';render();window.scrollTo({top:0,behavior:'smooth'});toast('已登出管理模式')};
+$('#loginSubmit').onclick=()=>{if($('#adminPassword').value===ADMIN_PASSWORD){isAdmin=true;sessionStorage.setItem('payment_admin_0bd7f76585c6','1');$('#loginModal').classList.remove('show');render();switchAppPage('admin',true);toast('已進入管理者控制台')}else alert('密碼錯誤')};
+$('#logoutBtn').onclick=()=>{isAdmin=false;sessionStorage.removeItem('payment_admin_0bd7f76585c6');currentAppPage='main';render();window.scrollTo({top:0,behavior:'smooth'});toast('已登出管理模式')};
 $('#adminPassword').addEventListener('keydown',e=>{if(e.key==='Enter')$('#loginSubmit').click()});
-$('#adminToggleBtn').onclick=()=>{adminPanelOpen=!adminPanelOpen;localStorage.setItem('payment_admin_panel_open',adminPanelOpen?'1':'0');render()};
+$('#adminToggleBtn').onclick=()=>{adminPanelOpen=!adminPanelOpen;localStorage.setItem('payment_admin_panel_open_0bd7f76585c6',adminPanelOpen?'1':'0');render()};
 
 
 
@@ -5393,7 +5388,7 @@ function showSubmitSummary(p){
 $('#copySummaryBtn').onclick=async()=>{
   try{
     await navigator.clipboard.writeText(lastSubmittedSummaryText);
-    toast('已複製，請傳送給 Dolly');
+    toast('已複製，請傳送給管理員');
     $('#copySummaryBtn').textContent='✅ 已複製';
     setTimeout(()=>$('#copySummaryBtn').textContent='📋 複製內容',1600);
   }catch(err){
@@ -5403,7 +5398,7 @@ $('#copySummaryBtn').onclick=async()=>{
     ta.select();
     document.execCommand('copy');
     ta.remove();
-    toast('已複製，請傳送給 Dolly');
+    toast('已複製，請傳送給管理員');
   }
 };
 
@@ -5466,11 +5461,11 @@ async function remotePaymentAlreadyExists(member){
   if(!member)return false;
   const shadowKey=member.id||'';
   const shadowUrl=shadowKey
-    ? `${FIREBASE_BASE}/paymentRegistry/peopleByMember/${encodeURIComponent(shadowKey)}.json`
+    ? `${FIREBASE_BASE}/paymentRegistry_blank_0bd7f76585c6/peopleByMember/${encodeURIComponent(shadowKey)}.json`
     : null;
 
   const requests=[
-    fetchJsonWithTimeout(`${FIREBASE_BASE}/paymentRegistry/people.json`)
+    fetchJsonWithTimeout(`${FIREBASE_BASE}/paymentRegistry_blank_0bd7f76585c6/people.json`)
   ];
   if(shadowUrl)requests.push(fetchJsonWithTimeout(shadowUrl));
 
@@ -5668,7 +5663,7 @@ function parseQuickList(raw){
     const line=rawLine.trim();
     if(!line)return;
 
-    // 支援 1.Angela / 1．Angela / 1、Angela / 1 Angela / 104Hsin
+    // 支援 編號與名稱之間使用點號、頓號、空格或不加分隔符
     const m=line.match(/^(\d+)\s*(?:[.．、:：\-]\s*)?(.*)$/);
     if(!m || !m[2].trim()){
       invalid.push({lineNo:index+1,content:rawLine});
@@ -6024,7 +6019,7 @@ $('#detailFile').onchange=e=>{
 function exportExcel(template=false){
   if(!ensureXLSX())return;
   const wb=XLSX.utils.book_new();
-  const rows=template?[{'編號':'001','LINE名稱':'Ryan','帳號後五碼':'12345','匯款金額':1400,'匯款日期／時間':'2026/09/23 16:00','備註':''}]:
+  const rows=template?[{'編號':'','LINE名稱':'','帳號後五碼':'','匯款金額':'','匯款日期／時間':'','備註':''}]:
     state.people.map((p,i)=>({'編號':p.memberNo||'','LINE名稱':p.lineName||p.name||'','核對狀態':paid(p)?'已核對':'待核對','帳號後五碼':p.last5||'','匯款金額':p.amount||0,'匯款日期／時間':p.paymentAt?fmtTime(p.paymentAt):'','核對時間':p.verifiedAt?fmtTime(p.verifiedAt):'','備註':p.note||'','最後更新':p.updatedAt?fmtTime(p.updatedAt):''}));
   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),template?'匯入範本':'匯款明細');
   if(!template){
@@ -6060,7 +6055,7 @@ $('#exportPeopleBtn').onclick=()=>{if(!isAdmin||!ensureXLSX())return;const wb=XL
 
 $('#backupBtn').onclick=()=>{if(!isAdmin)return;const blob=new Blob([JSON.stringify(cleanState(state),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(state.settings.projectName||'收費匯款登記表')+'_備份.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('#restoreBtn').onclick=()=>isAdmin&&$('#restoreFile').click();
-$('#restoreFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{const d=JSON.parse(r.result);if(!d.people&&!d.roster)throw new Error('invalid backup');state=d;state.settings ||= {};state.settings.paymentGroups ||= [];state.people ||= [];state.roster ||= [];state=ensureRosterAndPayments(state);let shadowCleared=true;try{const res=await fetch(`${FIREBASE_BASE}/paymentRegistry/peopleByMember.json`,{method:'DELETE'});shadowCleared=res.ok}catch{shadowCleared=false}persistAndSync();toast(shadowCleared?'備份已還原':'備份已還原至本機；舊 shadow 清除失敗，請稍後按「立即同步」')}catch{alert('JSON 格式錯誤')}};r.readAsText(f)};
+$('#restoreFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{const d=JSON.parse(r.result);if(!d.people&&!d.roster)throw new Error('invalid backup');state=d;state.settings ||= {};state.settings.paymentGroups ||= [];state.people ||= [];state.roster ||= [];state=ensureRosterAndPayments(state);let shadowCleared=true;try{const res=await fetch(`${FIREBASE_BASE}/paymentRegistry_blank_0bd7f76585c6/peopleByMember.json`,{method:'DELETE'});shadowCleared=res.ok}catch{shadowCleared=false}persistAndSync();toast(shadowCleared?'備份已還原':'備份已還原至本機；舊 shadow 清除失敗，請稍後按「立即同步」')}catch{alert('JSON 格式錯誤')}};r.readAsText(f)};
 $('#cloudSyncBtn').onclick=async()=>{if(!isAdmin)return;queuedSnapshot=cleanState(state);const ok=await flushCloudWrite();if(ok){await pullCloud({force:false});toast('雲端同步完成')}else{toast('同步失敗，已保留本機資料')}};
 
 setInterval(()=>{if(pendingPaymentWrites.size||pendingPaymentDeletes.size)flushPaymentShadowWrites();else pullCloud()},5000);
